@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import * as fc from 'fast-check';
 import { existsSync } from 'fs';
 import { join } from 'path';
-import { SKILLS_DATA } from '../src/data/skills.js';
+import { SKILLS_DATA } from '../app/data/skills.ts';
 
 describe('Skills Data', () => {
   it('SKILLS_DATA has at least one entry', () => {

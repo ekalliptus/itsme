@@ -4,7 +4,7 @@
  */
 import { existsSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { PROJECT_CATEGORIES, PROJECTS } from '../src/data/projects.js';
+import { PROJECT_CATEGORIES, PROJECTS } from '../app/data/projects.ts';
 
 const EXPECTED_COUNT = 10;
 const EXCLUDED_PROJECTS = [
@@ -14,8 +14,19 @@ const EXCLUDED_PROJECTS = [
   'Wuzz Express',
   'Ahzelan',
   'Badal Umroh - Landing Page',
+  'Jagoan ZAI Dev',
+  'Penerbit Quran',
+  'Portfolio Ekalliptus',
 ];
-const EXCLUDED_HOSTS = ['ahzelan.com', 'lp.badalumroh.com', 'wuzz-express.vercel.app'];
+const EXCLUDED_HOSTS = [
+  'ahzelan.com',
+  'lp.badalumroh.com',
+  'wuzz-express.vercel.app',
+  'jagoanzaidev.web.id',
+  'penerbitquran.com',
+  'bio.ekalliptus.com',
+];
+const SYNCED_PORTFOLIO_PROJECTS = ['Catventure', 'EL-Saver', 'EL-Desk'];
 const CONTENT_CATEGORIES = PROJECT_CATEGORIES
   .filter(({ id }) => id !== 'all')
   .map(({ id }) => id);
@@ -73,6 +84,13 @@ describe('Projects Data', () => {
         expect(tag.toLowerCase()).not.toContain('wordpress');
         expect(tag.toLowerCase()).not.toContain('woocommerce');
       }
+    }
+  });
+
+  it('includes synced portfolio projects from ekalliptus-web', () => {
+    const names = PROJECTS.map(({ name }) => name);
+    for (const name of SYNCED_PORTFOLIO_PROJECTS) {
+      expect(names).toContain(name);
     }
   });
 

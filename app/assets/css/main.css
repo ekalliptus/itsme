@@ -1,0 +1,128 @@
+@import '@fontsource-variable/syne';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import 'lenis/dist/lenis.css';
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  --cosmos: #03040a;
+  --nebula: #080d1b;
+  --ink: #f2f6ff;
+  --ink-sec: #a4b5d1;
+  --ink-mut: #7f94b6;
+  --cyan: #5ce1ff;
+  --indigo: #8ba4ff;
+  --gold: #f2c98a;
+  --hairline: rgba(164, 181, 209, 0.14);
+  --hairline-strong: rgba(92, 225, 255, 0.34);
+
+  --font-display: 'Syne Variable', 'Syne', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  background: var(--cosmos);
+  color: var(--ink);
+  font-family: var(--font-body);
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  position: relative;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--cosmos);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Explicit pointer affordance on all interactive controls */
+a[href],
+button,
+summary,
+[role='button'],
+[role='tab'] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Tactile button response per Emil Kowalski principles */
+.studio-press {
+  transition: transform 160ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.studio-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--cyan);
+  color: var(--cosmos);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 1200;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: var(--cosmos);
+  font: 600 0.85rem/1 var(--font-mono);
+  transition: top 160ms var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Hide custom cursor on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .magnetic-cursor-root {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

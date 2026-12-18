@@ -3,5 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bio.ekalliptus.com/sitemap-index.xml
-
+Sitemap: https://bio.ekalliptus.com/sitemap.xml

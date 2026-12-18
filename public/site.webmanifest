@@ -1,7 +1,7 @@
 {
   "name": "Haikal Akhalul Azhar - Software Engineer",
   "short_name": "Haikal Akhalul Azhar",
-  "description": "Portfolio of Haikal Akhalul Azhar, a software engineer in Tegal building web and mobile products.",
+  "description": "Interactive 3D creative-developer studio and engineering portfolio of Haikal Akhalul Azhar in Simalungun, Sumatra Utara, Indonesia.",
   "icons": [
     {
       "src": "/img/favicon/android-chrome-192x192.png",
@@ -22,8 +22,8 @@
       "purpose": "any"
     }
   ],
-  "theme_color": "#101b20",
-  "background_color": "#101b20",
+  "theme_color": "#03040a",
+  "background_color": "#03040a",
   "display": "standalone",
   "orientation": "portrait-primary",
   "scope": "/",
