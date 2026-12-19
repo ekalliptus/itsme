@@ -14,26 +14,46 @@ let curY = -100;
 let rafId = 0;
 let enabled = false;
 
+function scheduleTick() {
+  if (!rafId) rafId = requestAnimationFrame(tick);
+}
+
 function onMove(e: PointerEvent) {
   if (e.pointerType === 'touch') {
     visible.value = false;
     return;
   }
+  const wasHidden = !visible.value;
   visible.value = true;
   targetX = e.clientX;
   targetY = e.clientY;
+  if (wasHidden) {
+    curX = targetX;
+    curY = targetY;
+  }
+  scheduleTick();
 }
 
 function onLeave() {
   visible.value = false;
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
 }
 
 function tick() {
-  rafId = requestAnimationFrame(tick);
-  curX += (targetX - curX) * 0.45;
-  curY += (targetY - curY) * 0.45;
+  rafId = 0;
+  if (!visible.value) return;
+  const dx = targetX - curX;
+  const dy = targetY - curY;
+  curX += dx * 0.45;
+  curY += dy * 0.45;
   dotStyle.value = { transform: `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)` };
   ringStyle.value = { transform: `translate3d(${curX}px, ${curY}px, 0) translate(-50%, -50%)` };
+  if (Math.hypot(dx, dy) >= 0.15) {
+    rafId = requestAnimationFrame(tick);
+  }
 }
 
 onMounted(() => {
@@ -44,12 +64,11 @@ onMounted(() => {
   window.addEventListener('pointermove', onMove, { passive: true });
   window.addEventListener('scroll', onLeave, { passive: true });
   window.addEventListener('blur', onLeave, { passive: true });
-  rafId = requestAnimationFrame(tick);
 });
 
 onUnmounted(() => {
   if (!enabled) return;
-  cancelAnimationFrame(rafId);
+  if (rafId) cancelAnimationFrame(rafId);
   window.removeEventListener('pointermove', onMove);
   window.removeEventListener('scroll', onLeave);
   window.removeEventListener('blur', onLeave);

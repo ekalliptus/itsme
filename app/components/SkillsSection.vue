@@ -49,10 +49,10 @@ function countForDomain(id: string): number {
 <template>
   <section
     id="skills"
-    class="relative pt-24 pb-28 sm:py-32 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12"
+    class="relative pt-14 pb-20 sm:py-24 lg:py-32 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12"
     aria-labelledby="skills-heading"
   >
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[var(--hairline)]" data-reveal>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8 pb-6 lg:pb-12 border-b border-[var(--hairline)]" data-reveal>
       <div>
         <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--cyan)] mb-4">
           05 · Interactive 3D Toolkit
@@ -71,30 +71,36 @@ function countForDomain(id: string): number {
       </p>
     </div>
 
-    <!-- Domain filters -->
-    <div class="py-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter toolkit by domain">
-      <button
-        v-for="cat in SKILL_CATEGORIES"
-        :key="cat.id"
-        type="button"
-        :data-skill-filter="cat.id"
-        :aria-pressed="state.activeSkillDomain === cat.id ? 'true' : 'false'"
-        class="skill-filter-btn studio-press inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border font-mono-tech text-xs uppercase tracking-wider transition-colors"
-        :class="
-          state.activeSkillDomain === cat.id
-            ? 'border-[var(--cyan)] bg-[var(--cyan)] text-[var(--cosmos)] font-semibold'
-            : 'border-[var(--hairline)] text-[var(--ink-sec)] hover:border-[var(--hairline-strong)] hover:text-[var(--ink)]'
-        "
-        @click="state.activeSkillDomain = cat.id"
-      >
-        <span>{{ cat.label }}</span>
-        <span class="opacity-75">{{ countForDomain(cat.id) }}</span>
-      </button>
+    <!-- Domain filters (single scrollable rail on phones with fade cue) -->
+    <div class="relative -mx-5 sm:mx-0">
+      <div class="py-5 sm:py-8 flex flex-nowrap overflow-x-auto no-scrollbar px-5 sm:px-0 sm:flex-wrap items-center gap-2 pr-10 sm:pr-0" role="group" aria-label="Filter toolkit by domain">
+        <button
+          v-for="cat in SKILL_CATEGORIES"
+          :key="cat.id"
+          type="button"
+          :data-skill-filter="cat.id"
+          :aria-pressed="state.activeSkillDomain === cat.id ? 'true' : 'false'"
+          class="skill-filter-btn studio-press shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border font-mono-tech text-xs uppercase tracking-wider transition-colors backdrop-blur-sm"
+          :class="
+            state.activeSkillDomain === cat.id
+              ? 'border-[var(--cyan)] bg-[var(--cyan)] text-[var(--cosmos)] font-semibold'
+              : 'border-[var(--hairline-strong)]/40 bg-[#060a16]/86 text-[var(--ink-sec)] hover:border-[var(--hairline-strong)] hover:text-[var(--ink)]'
+          "
+          @click="state.activeSkillDomain = cat.id"
+        >
+          <span>{{ cat.label }}</span>
+          <span class="opacity-75">{{ countForDomain(cat.id) }}</span>
+        </button>
+      </div>
+      <div
+        class="pointer-events-none sm:hidden absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#03040a] via-[#03040a]/75 to-transparent"
+        aria-hidden="true"
+      />
     </div>
 
     <!-- Borderless sticky 3D TresJS Constellation (deferred mount) + Accessible Crawlable Toolkit Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-      <div ref="orbitTriggerRef" class="lg:col-span-5 lg:sticky lg:top-24 min-h-[380px] md:min-h-[460px]">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+      <div ref="orbitTriggerRef" class="lg:col-span-5 lg:sticky lg:top-24 min-h-[270px] sm:min-h-[340px] md:min-h-[460px]">
         <ClientOnly>
           <SkillsOrbitCanvas
             v-if="shouldMountOrbit"
@@ -103,7 +109,7 @@ function countForDomain(id: string): number {
           />
           <div
             v-else
-            class="h-[380px] md:h-[460px] flex flex-col items-center justify-center gap-3 font-mono-tech text-xs text-[var(--ink-mut)]"
+            class="h-[270px] sm:h-[340px] md:h-[460px] flex flex-col items-center justify-center gap-3 font-mono-tech text-xs text-[var(--ink-mut)]"
             aria-hidden="true"
           >
             <img
@@ -117,7 +123,7 @@ function countForDomain(id: string): number {
             <span>3D Constellation Standby</span>
           </div>
           <template #fallback>
-            <div class="h-[380px] md:h-[460px] flex items-center justify-center font-mono-tech text-xs text-[var(--ink-mut)]">
+            <div class="h-[270px] sm:h-[340px] md:h-[460px] flex items-center justify-center font-mono-tech text-xs text-[var(--ink-mut)]">
               Initializing 3D Constellation...
             </div>
           </template>

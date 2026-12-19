@@ -7,9 +7,12 @@ import HorizonScene from './HorizonScene.vue';
 const { state, setPointer } = useStudioState();
 
 const webglSupported = ref(false);
+const mountCanvas = ref(false);
+const isMobileCoarse = ref(false);
 const particleCount = ref(12000);
 const targetDpr = ref(1.5);
 const hasSaveData = ref(false);
+let mountRaf = 0;
 
 function detectRendererProfile() {
   try {
@@ -35,8 +38,9 @@ function detectRendererProfile() {
       targetDpr.value = 0.85;
     } else {
       const coarse = window.matchMedia('(pointer: coarse)').matches;
-      particleCount.value = coarse ? 6500 : 12000;
-      targetDpr.value = Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 1.5);
+      isMobileCoarse.value = coarse || window.innerWidth < 768;
+      particleCount.value = isMobileCoarse.value ? 3600 : 12000;
+      targetDpr.value = Math.min(window.devicePixelRatio || 1, isMobileCoarse.value ? 1.15 : 1.5);
     }
   } catch {
     webglSupported.value = false;
@@ -83,13 +87,17 @@ function onCanvasError() {
 }
 
 onMounted(() => {
-  detectRendererProfile();
+  mountRaf = requestAnimationFrame(() => {
+    detectRendererProfile();
+    mountCanvas.value = true;
+  });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('blur', onWindowBlur, { passive: true });
   document.addEventListener('visibilitychange', onVisibilityChange, { passive: true });
 });
 
 onUnmounted(() => {
+  if (mountRaf) cancelAnimationFrame(mountRaf);
   window.removeEventListener('pointermove', onPointerMove);
   window.removeEventListener('blur', onWindowBlur);
   document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -111,10 +119,10 @@ onUnmounted(() => {
     />
 
     <TresCanvas
-      v-if="webglSupported && !hasSaveData"
+      v-if="mountCanvas && webglSupported && !hasSaveData"
       class="w-full h-full block"
       :alpha="true"
-      :antialias="true"
+      :antialias="!isMobileCoarse"
       power-preference="high-performance"
       :dpr="targetDpr"
       :clear-alpha="0"
@@ -124,5 +132,11 @@ onUnmounted(() => {
     >
       <HorizonScene :particle-count="particleCount" />
     </TresCanvas>
+
+    <!-- Mobile readability scrim keeps typography and chips crisp over starfield particles -->
+    <div
+      class="absolute inset-0 bg-[#03040a]/42 md:bg-transparent pointer-events-none"
+      aria-hidden="true"
+    />
   </div>
 </template>

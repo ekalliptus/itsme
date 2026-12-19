@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onMounted, onUnmounted, watch } from 'vue';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
-import Lenis from 'lenis';
+import type Lenis from 'lenis';
 import { useStudioState } from '~/composables/useStudioState';
 import StudioNav from '~/components/StudioNav.vue';
 import MagneticCursor from '~/components/MagneticCursor.client.vue';
@@ -21,33 +18,37 @@ const HorizonCanvas = defineAsyncComponent(
   () => import('~/components/three/HorizonCanvas.client.vue')
 );
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
-
 const { state, setScrollProgress, setActiveSection, setReducedMotion, registerScrollTo } = useStudioState();
 
 const SECTION_IDS = ['hero', 'practice', 'systems', 'work', 'skills', 'contact'] as const;
 
 let lenis: Lenis | null = null;
 let tickerFn: ((time: number) => void) | null = null;
-let gsapCtx: gsap.Context | null = null;
+let gsapRef: typeof import('gsap').default | null = null;
+let scrollTriggerRef: typeof import('gsap/ScrollTrigger').ScrollTrigger | null = null;
+let splitTextRef: typeof import('gsap/SplitText').SplitText | null = null;
+let gsapCtx: ReturnType<typeof import('gsap').default.context> | null = null;
 let reduceMedia: MediaQueryList | null = null;
 let stopIntroWatch: (() => void) | null = null;
 let stopOverlayScrollWatch: (() => void) | null = null;
 let entrancePlayed = false;
+let isUnmounted = false;
 
 function playHomeEntrance() {
-  if (entrancePlayed || !gsapCtx) return;
+  if (entrancePlayed || !gsapCtx || !gsapRef) return;
+  const gsap = gsapRef;
+  const SplitText = splitTextRef;
   entrancePlayed = true;
 
   gsapCtx.add(() => {
     gsap.fromTo(
       '#studio-header',
       { y: -24, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.65, ease: 'expo.out', clearProps: 'transform,opacity' }
+      { y: 0, opacity: 1, duration: 0.58, ease: 'expo.out', clearProps: 'transform,opacity' }
     );
 
     const heroHeading = document.querySelector<HTMLElement>('[data-hero-split]');
-    if (heroHeading) {
+    if (heroHeading && SplitText) {
       try {
         const split = SplitText.create(heroHeading, {
           type: 'lines,words',
@@ -60,9 +61,9 @@ function playHomeEntrance() {
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.88,
-            stagger: 0.065,
-            delay: 0.08,
+            duration: 0.78,
+            stagger: 0.055,
+            delay: 0.06,
             ease: 'expo.out',
             clearProps: 'transform,opacity',
           }
@@ -70,8 +71,8 @@ function playHomeEntrance() {
       } catch {
         gsap.fromTo(
           heroHeading,
-          { y: 26, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.72, ease: 'expo.out', clearProps: 'transform,opacity' }
+          { y: 22, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: 'expo.out', clearProps: 'transform,opacity' }
         );
       }
     }
@@ -80,13 +81,13 @@ function playHomeEntrance() {
     if (heroStagger.length) {
       gsap.fromTo(
         heroStagger,
-        { y: 28, opacity: 0 },
+        { y: 22, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.72,
-          stagger: 0.08,
-          delay: 0.18,
+          duration: 0.64,
+          stagger: 0.07,
+          delay: 0.14,
           ease: 'expo.out',
           clearProps: 'transform,opacity',
         }
@@ -95,8 +96,8 @@ function playHomeEntrance() {
 
     gsap.fromTo(
       '#stage-hud',
-      { y: 22, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.65, delay: 0.36, ease: 'expo.out', clearProps: 'transform,opacity' }
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.58, delay: 0.28, ease: 'expo.out', clearProps: 'transform,opacity' }
     );
   });
 }
@@ -129,53 +130,91 @@ function updateNativeScroll() {
   updateActiveSection();
 }
 
-onMounted(() => {
+onMounted(async () => {
   reduceMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
   syncReducedMotion();
   reduceMedia.addEventListener('change', syncReducedMotion);
   updateActiveSection();
   window.addEventListener('scroll', updateNativeScroll, { passive: true });
 
-  lenis = new Lenis({
-    duration: 1.08,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    wheelMultiplier: 0.95,
-    touchMultiplier: 1.4,
-  });
+  stopOverlayScrollWatch = watch(
+    () => Boolean(state.selectedProject || state.mobileMenuOpen),
+    (locked) => {
+      if (locked) {
+        lenis?.stop();
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        lenis?.start();
+      }
+    },
+    { immediate: true }
+  );
 
-  lenis.on('scroll', (e: { progress?: number }) => {
-    ScrollTrigger.update();
-    if (typeof e?.progress === 'number') {
-      setScrollProgress(e.progress);
-    } else {
-      updateNativeScroll();
+  const [{ default: gsap }, { ScrollTrigger }, { SplitText }] = await Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+    import('gsap/SplitText'),
+  ]);
+  if (isUnmounted) return;
+
+  gsapRef = gsap;
+  scrollTriggerRef = ScrollTrigger;
+  splitTextRef = SplitText;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  const isDesktopFine = window.matchMedia('(pointer: fine)').matches;
+  if (isDesktopFine && !reduceMedia.matches) {
+    const { default: LenisCtor } = await import('lenis');
+    if (isUnmounted) return;
+
+    lenis = new LenisCtor({
+      duration: 1.04,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
+    });
+
+    lenis.on('scroll', (e: { progress?: number }) => {
+      ScrollTrigger.update();
+      if (typeof e?.progress === 'number') {
+        setScrollProgress(e.progress);
+      } else {
+        updateNativeScroll();
+      }
+      updateActiveSection();
+    });
+
+    tickerFn = (time: number) => {
+      lenis?.raf(time * 1000);
+    };
+    gsap.ticker.add(tickerFn);
+    gsap.ticker.lagSmoothing(0);
+
+    if (state.selectedProject || state.mobileMenuOpen) {
+      lenis.stop();
     }
-    updateActiveSection();
-  });
 
-  tickerFn = (time: number) => {
-    lenis?.raf(time * 1000);
-  };
-  gsap.ticker.add(tickerFn);
-  gsap.ticker.lagSmoothing(0);
-
-  registerScrollTo((target) => {
-    lenis?.scrollTo(target, { offset: -72, duration: 1.1 });
-  });
+    registerScrollTo((target) => {
+      lenis?.scrollTo(target, { offset: -72, duration: 1.05 });
+    });
+  }
 
   gsapCtx = gsap.context(() => {
     document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
       gsap.from(el, {
-        y: 26,
+        y: 24,
         opacity: 0,
-        duration: 0.68,
+        duration: 0.62,
         ease: 'expo.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 88%',
+          start: 'top 90%',
           once: true,
         },
       });
@@ -210,7 +249,6 @@ onMounted(() => {
       });
     }
 
-    // Track scroll progress reliably even during programmatic jumps
     ScrollTrigger.create({
       start: 0,
       end: 'max',
@@ -230,25 +268,10 @@ onMounted(() => {
     },
     { immediate: true }
   );
-
-  stopOverlayScrollWatch = watch(
-    () => Boolean(state.selectedProject || state.mobileMenuOpen),
-    (locked) => {
-      if (locked) {
-        lenis?.stop();
-        document.documentElement.style.overflow = 'hidden';
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.documentElement.style.overflow = '';
-        document.body.style.overflow = '';
-        lenis?.start();
-      }
-    },
-    { immediate: true }
-  );
 });
 
 onUnmounted(() => {
+  isUnmounted = true;
   stopIntroWatch?.();
   stopOverlayScrollWatch?.();
   document.documentElement.style.overflow = '';
@@ -256,11 +279,11 @@ onUnmounted(() => {
   reduceMedia?.removeEventListener('change', syncReducedMotion);
   window.removeEventListener('scroll', updateNativeScroll);
   registerScrollTo(null);
-  if (tickerFn) gsap.ticker.remove(tickerFn);
+  if (tickerFn && gsapRef) gsapRef.ticker.remove(tickerFn);
   lenis?.destroy();
   lenis = null;
   gsapCtx?.revert();
-  ScrollTrigger.getAll().forEach((st) => st.kill());
+  scrollTriggerRef?.getAll().forEach((st) => st.kill());
 });
 </script>
 

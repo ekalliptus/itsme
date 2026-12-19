@@ -16,8 +16,8 @@ const phaseLabel = computed(() => {
   return '01 · Loading Typography';
 });
 
-const MIN_SHOWCASE_MS = 1050;
-const MAX_CEILING_MS = 2600;
+const MIN_SHOWCASE_MS = 420;
+const MAX_CEILING_MS = 1250;
 
 let rafId = 0;
 let pauseTimer: ReturnType<typeof setTimeout> | null = null;
@@ -44,30 +44,30 @@ function triggerReveal() {
     unmountTimer = setTimeout(() => {
       visible.value = false;
       markPreloaderDone();
-    }, 760);
-  }, 120);
+    }, 550);
+  }, 60);
 }
 
 function tick(now: number) {
   const elapsed = now - startTime;
   const dtSec = Math.min(0.15, Math.max(0.008, (now - lastFrameTime) / 1000));
   lastFrameTime = now;
-  let target = Math.min(45, (elapsed / 450) * 45);
+  let target = Math.min(52, (elapsed / 260) * 52);
 
   if (fontsReady) {
-    target = Math.max(target, 45 + Math.min(41, Math.max(0, (elapsed - 400) / 550) * 41));
+    target = Math.max(target, 52 + Math.min(38, Math.max(0, (elapsed - 160) / 240) * 38));
   }
 
-  if ((state.horizonReady && elapsed >= MIN_SHOWCASE_MS) || elapsed >= MAX_CEILING_MS) {
+  if (((fontsReady || state.horizonReady) && elapsed >= MIN_SHOWCASE_MS) || elapsed >= MAX_CEILING_MS) {
     target = 100;
   }
 
-  const rate = target === 100 ? 15 : 8.5;
+  const rate = target === 100 ? 18 : 11;
   const factor = 1 - Math.exp(-dtSec * rate);
   smoothProgress += (target - smoothProgress) * factor;
   displayProgress.value = Math.min(100, Math.round(smoothProgress));
 
-  if ((target === 100 && smoothProgress >= 99.0) || elapsed >= MAX_CEILING_MS + 250) {
+  if ((target === 100 && smoothProgress >= 99.0) || elapsed >= MAX_CEILING_MS + 200) {
     triggerReveal();
     return;
   }
@@ -78,7 +78,7 @@ function tick(now: number) {
 onMounted(() => {
   startTime = performance.now();
   lastFrameTime = startTime;
-  safetyTimer = setTimeout(() => triggerReveal(), MAX_CEILING_MS + 350);
+  safetyTimer = setTimeout(() => triggerReveal(), MAX_CEILING_MS + 300);
 
   const fontPromise =
     typeof document !== 'undefined' && document.fonts?.ready
@@ -87,7 +87,7 @@ onMounted(() => {
 
   Promise.race([
     fontPromise,
-    new Promise((resolve) => setTimeout(resolve, 1200)),
+    new Promise((resolve) => setTimeout(resolve, 700)),
   ]).then(() => {
     fontsReady = true;
   });
@@ -115,12 +115,12 @@ onUnmounted(() => {
   >
     <!-- Dual Obsidian Split Shutters -->
     <div
-      class="fixed inset-x-0 top-0 h-[51%] bg-[#03040a] transition-transform duration-[720ms] ease-[cubic-bezier(0.77,0,0.175,1)]"
+      class="fixed inset-x-0 top-0 h-[51%] bg-[#03040a] transition-transform duration-[520ms] ease-[cubic-bezier(0.77,0,0.175,1)]"
       :class="opening ? '-translate-y-full' : 'translate-y-0'"
       aria-hidden="true"
     />
     <div
-      class="fixed inset-x-0 bottom-0 h-[51%] bg-[#03040a] transition-transform duration-[720ms] ease-[cubic-bezier(0.77,0,0.175,1)]"
+      class="fixed inset-x-0 bottom-0 h-[51%] bg-[#03040a] transition-transform duration-[520ms] ease-[cubic-bezier(0.77,0,0.175,1)]"
       :class="opening ? 'translate-y-full' : 'translate-y-0'"
       aria-hidden="true"
     />

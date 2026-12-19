@@ -1,4 +1,4 @@
-const CACHE_NAME = 'haikal-portfolio-v4';
+const CACHE_NAME = 'haikal-portfolio-v5';
 const PRECACHE_URLS = [
   '/',
   '/site.webmanifest',

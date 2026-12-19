@@ -12,18 +12,18 @@ function toggleLayer(step: string) {
 <template>
   <section
     id="practice"
-    class="relative pt-20 pb-28 sm:pt-24 sm:pb-32 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12"
+    class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-32 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12"
     aria-labelledby="practice-heading"
   >
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
       <!-- Editorial portrait dissolved seamlessly into deep space via closest-side radial mask -->
-      <div class="lg:col-span-5 space-y-5" data-reveal>
-        <div class="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[var(--ink-mut)] pb-3 border-b border-[var(--hairline)]">
-          <span>02 · Practice</span>
-          <span class="text-[var(--gold)]">Simalungun, Sumatra Utara, ID</span>
+      <div class="lg:col-span-5 space-y-4 sm:space-y-5" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[var(--ink-mut)] pb-3 border-b border-[var(--hairline)]">
+          <span class="whitespace-nowrap">02 · Practice</span>
+          <span class="text-[var(--gold)] whitespace-nowrap">Simalungun, Sumatra Utara, ID</span>
         </div>
 
-        <div class="relative w-full max-w-[420px]">
+        <div class="relative w-full max-w-[260px] sm:max-w-[340px] lg:max-w-[420px] mx-auto lg:mx-0">
           <div
             class="relative aspect-[4/5] w-full overflow-hidden"
             style="-webkit-mask-image: radial-gradient(ellipse closest-side at 50% 48%, #000 38%, rgba(0, 0, 0, 0.42) 70%, transparent 98%); mask-image: radial-gradient(ellipse closest-side at 50% 48%, #000 38%, rgba(0, 0, 0, 0.42) 70%, transparent 98%);"
@@ -33,8 +33,8 @@ function toggleLayer(step: string) {
               alt="Portrait of Haikal Akhalul Azhar"
               width="600"
               height="750"
-              loading="eager"
-              decoding="sync"
+              loading="lazy"
+              decoding="async"
               data-parallax-img
               class="w-full h-full object-cover object-center brightness-[0.94] contrast-[1.03]"
             />

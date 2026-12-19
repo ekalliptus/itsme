@@ -5,7 +5,7 @@ const year = new Date().getFullYear();
 </script>
 
 <template>
-  <footer class="relative z-10 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-28 sm:pb-24">
+  <footer class="relative z-10 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 pb-28 sm:pt-14 sm:pb-24">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[var(--hairline)]">
       <div class="md:col-span-5 space-y-3">
         <div class="flex items-center gap-3">
@@ -50,12 +50,12 @@ const year = new Date().getFullYear();
 
       <div class="md:col-span-4 space-y-2">
         <p class="font-mono-tech text-xs uppercase tracking-widest text-[var(--gold)] mb-3">Channels</p>
-        <div class="flex flex-wrap gap-x-6 gap-y-1">
+        <div class="flex flex-wrap gap-2.5">
           <a
             href="https://github.com/ekalliptus"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[var(--ink-sec)] hover:text-[var(--cyan)]"
+            class="studio-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full border border-[var(--hairline)] bg-[#060a16]/80 backdrop-blur-sm text-sm text-[var(--ink-sec)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
           >
             <span>GitHub</span>
             <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
@@ -64,7 +64,7 @@ const year = new Date().getFullYear();
             href="https://www.linkedin.com/in/ekalliptus/"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[var(--ink-sec)] hover:text-[var(--cyan)]"
+            class="studio-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full border border-[var(--hairline)] bg-[#060a16]/80 backdrop-blur-sm text-sm text-[var(--ink-sec)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
           >
             <span>LinkedIn</span>
             <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
@@ -73,7 +73,7 @@ const year = new Date().getFullYear();
             href="https://ekalliptus.com"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 min-h-[44px] text-sm text-[var(--ink-sec)] hover:text-[var(--cyan)]"
+            class="studio-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full border border-[var(--hairline)] bg-[#060a16]/80 backdrop-blur-sm text-sm text-[var(--ink-sec)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
           >
             <span>Ekalliptus Digital</span>
             <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />

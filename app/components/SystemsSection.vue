@@ -16,10 +16,10 @@ function selectSystem(index: number) {
 <template>
   <section
     id="systems"
-    class="relative pt-16 pb-24 sm:pt-16 sm:pb-28 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12"
+    class="relative pt-14 pb-20 sm:pt-16 sm:pb-24 lg:pb-28 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12"
     aria-labelledby="systems-heading"
   >
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-6 border-b border-[var(--hairline)]" data-reveal>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8 pb-6 border-b border-[var(--hairline)]" data-reveal>
       <div>
         <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--cyan)] mb-4">
           03 · Production Architecture
@@ -34,7 +34,7 @@ function selectSystem(index: number) {
       </div>
 
       <!-- Minimal tab switcher with live hairline active indicator -->
-      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Production systems switcher">
+      <div class="grid grid-cols-2 sm:inline-flex items-center gap-2 w-full sm:w-auto" role="tablist" aria-label="Production systems switcher">
         <button
           v-for="(sys, idx) in FLAGSHIP_SYSTEMS"
           :key="sys.id"
@@ -42,21 +42,21 @@ function selectSystem(index: number) {
           role="tab"
           :aria-selected="state.activeSystemIndex === idx ? 'true' : 'false'"
           :data-system-tab="sys.code"
-          class="system-tab studio-press min-h-[44px] px-5 rounded-full border font-mono-tech text-xs tracking-wider transition-colors"
+          class="system-tab studio-press min-h-[44px] px-3 sm:px-5 rounded-full border font-mono-tech text-[11px] sm:text-xs tracking-wider transition-colors flex items-center justify-center text-center whitespace-nowrap backdrop-blur-sm"
           :class="
             state.activeSystemIndex === idx
-              ? 'border-[var(--cyan)] bg-[var(--cyan)]/12 text-[var(--cyan)]'
-              : 'border-[var(--hairline)] text-[var(--ink-sec)] hover:border-[var(--hairline-strong)] hover:text-[var(--ink)]'
+              ? 'border-[var(--cyan)] bg-[#060a16]/92 text-[var(--cyan)]'
+              : 'border-[var(--hairline-strong)]/45 bg-[#060a16]/86 text-[var(--ink-sec)] hover:border-[var(--hairline-strong)] hover:text-[var(--ink)]'
           "
           @click="selectSystem(idx)"
         >
-          {{ sys.code }} · {{ sys.id === 'ekalliptus-erp' ? 'ERP Ecosystem' : 'Pay Relay' }}
+          {{ sys.code }} · <template v-if="sys.id === 'ekalliptus-erp'">ERP<span class="hidden sm:inline"> Ecosystem</span></template><template v-else>Pay Relay</template>
         </button>
       </div>
     </div>
 
     <!-- Active system narrative + fluid animated conduit signal topology -->
-    <div class="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center" data-reveal>
+    <div class="pt-6 lg:pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center" data-reveal>
       <div class="lg:col-span-6 space-y-6">
         <div class="flex flex-wrap items-center gap-3 font-mono-tech text-xs">
           <span class="px-3 py-1 rounded-full border border-[var(--hairline-strong)] text-[var(--cyan)]">
@@ -89,7 +89,7 @@ function selectSystem(index: number) {
             <span
               v-for="tech in activeSystem.stack"
               :key="tech"
-              class="px-3 py-1 rounded-full border border-[var(--hairline)] font-mono-tech text-[11px] text-[var(--ink-sec)]"
+              class="px-3 py-1 rounded-full bg-[#060a16]/86 border border-[var(--hairline)] font-mono-tech text-[11px] text-[var(--ink-sec)]"
             >
               {{ tech }}
             </span>

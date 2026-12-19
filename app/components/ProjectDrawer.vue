@@ -71,35 +71,37 @@ onUnmounted(() => {
       @touchmove.prevent.stop
     />
 
-    <!-- Slide-over editorial case panel -->
+    <!-- Slide-over editorial case panel with pinned header & bottom action bar -->
     <aside
-      id="project-drawer-panel"
-      ref="drawerPanelRef"
-      data-lenis-prevent
-      data-lenis-prevent-wheel
-      data-lenis-prevent-touch
-      class="relative z-10 w-full max-w-2xl h-full max-h-[100dvh] overflow-y-auto overscroll-contain bg-[#080d1b]/95 border-l border-[var(--hairline-strong)] backdrop-blur-2xl p-6 sm:p-10 flex flex-col justify-between gap-8"
-      @wheel.stop
-      @touchmove.stop
+      class="relative z-10 w-full max-w-2xl h-full max-h-[100dvh] flex flex-col overflow-hidden bg-[#080d1b]/98 sm:border-l border-[var(--hairline-strong)] backdrop-blur-2xl"
     >
-      <div class="space-y-6">
-        <div class="flex items-center justify-between gap-4 pb-4 border-b border-[var(--hairline)]">
-          <div class="flex items-center gap-3 font-mono-tech text-xs uppercase tracking-widest">
-            <span class="text-[var(--cyan)]">{{ String(currentIndex + 1).padStart(2, '0') }} / {{ String(PROJECTS.length).padStart(2, '0') }}</span>
-            <span class="text-[var(--gold)]">{{ state.selectedProject.category }}</span>
-          </div>
-
-          <button
-            id="drawer-close-btn"
-            type="button"
-            class="studio-press inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full border border-[var(--hairline)] text-[var(--ink)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
-            aria-label="Close project details"
-            @click="closeDrawer"
-          >
-            <X class="w-4 h-4" aria-hidden="true" />
-          </button>
+      <div class="shrink-0 flex items-center justify-between gap-4 px-5 py-3.5 sm:px-8 sm:py-5 border-b border-[var(--hairline)] bg-[#060a16]/96">
+        <div class="flex items-center gap-3 font-mono-tech text-xs uppercase tracking-widest">
+          <span class="text-[var(--cyan)]">{{ String(currentIndex + 1).padStart(2, '0') }} / {{ String(PROJECTS.length).padStart(2, '0') }}</span>
+          <span class="text-[var(--gold)]">{{ state.selectedProject.category }}</span>
         </div>
 
+        <button
+          id="drawer-close-btn"
+          type="button"
+          class="studio-press inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full border border-[var(--hairline)] text-[var(--ink)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
+          aria-label="Close project details"
+          @click="closeDrawer"
+        >
+          <X class="w-4 h-4" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div
+        id="project-drawer-panel"
+        ref="drawerPanelRef"
+        data-lenis-prevent
+        data-lenis-prevent-wheel
+        data-lenis-prevent-touch
+        class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 pt-5 pb-8 sm:px-8 sm:pt-6 sm:pb-10 space-y-5"
+        @wheel.stop
+        @touchmove.stop
+      >
         <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[#03040a]">
           <img
             :src="state.selectedProject.previewImage"
@@ -110,14 +112,14 @@ onUnmounted(() => {
           />
         </div>
 
-        <div class="space-y-3">
-          <p v-if="state.selectedProject.role" class="font-mono-tech text-xs uppercase tracking-widest text-[var(--gold)]">
+        <div class="space-y-2.5 sm:space-y-3">
+          <p v-if="state.selectedProject.role" class="font-mono-tech text-[11px] sm:text-xs uppercase tracking-widest text-[var(--gold)]">
             {{ state.selectedProject.role }}
           </p>
-          <h3 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink)]">
+          <h3 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[var(--ink)]">
             {{ state.selectedProject.name }}
           </h3>
-          <p class="text-base leading-relaxed text-[var(--ink-sec)]">
+          <p class="text-sm sm:text-base leading-relaxed text-[var(--ink-sec)]">
             {{ state.selectedProject.description }}
           </p>
         </div>
@@ -126,7 +128,7 @@ onUnmounted(() => {
           <span
             v-for="tag in state.selectedProject.tags"
             :key="tag"
-            class="px-3.5 py-1.5 rounded-full border border-[var(--hairline-strong)] font-mono-tech text-xs text-[var(--ink)]"
+            class="px-3 py-1 rounded-full border border-[var(--hairline-strong)] font-mono-tech text-[11px] sm:text-xs text-[var(--ink)]"
           >
             {{ tag }}
           </span>
@@ -148,13 +150,13 @@ onUnmounted(() => {
         </ul>
       </div>
 
-      <!-- Footer controls -->
-      <div class="pt-6 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-4">
+      <!-- Pinned bottom controls stay visible without scrolling -->
+      <div class="shrink-0 px-5 py-3.5 sm:px-8 sm:py-4 pb-[max(0.875rem,env(safe-area-inset-bottom))] border-t border-[var(--hairline)] bg-[#060a16]/96 backdrop-blur-xl flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2">
           <button
             id="drawer-prev-btn"
             type="button"
-            class="studio-press inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full border border-[var(--hairline)] text-xs font-mono-tech text-[var(--ink-sec)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
+            class="studio-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-full border border-[var(--hairline)] text-xs font-mono-tech text-[var(--ink-sec)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
             @click="goPrev"
           >
             <ArrowLeft class="w-3.5 h-3.5" aria-hidden="true" />
@@ -163,7 +165,7 @@ onUnmounted(() => {
           <button
             id="drawer-next-btn"
             type="button"
-            class="studio-press inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full border border-[var(--hairline)] text-xs font-mono-tech text-[var(--ink-sec)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
+            class="studio-press inline-flex items-center gap-1.5 min-h-[44px] px-3.5 sm:px-4 rounded-full border border-[var(--hairline)] text-xs font-mono-tech text-[var(--ink-sec)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
             @click="goNext"
           >
             <span>Next</span>
@@ -171,15 +173,15 @@ onUnmounted(() => {
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
           <a
             v-if="state.selectedProject.portfolioUrl"
             :href="state.selectedProject.portfolioUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="studio-press inline-flex items-center gap-1.5 min-h-[48px] px-5 rounded-full border border-[var(--hairline-strong)] text-xs font-mono-tech uppercase tracking-wider text-[var(--ink)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
+            class="studio-press inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full border border-[var(--hairline-strong)] text-xs font-mono-tech uppercase tracking-wider text-[var(--ink)] hover:border-[var(--cyan)] hover:text-[var(--cyan)]"
           >
-            <span>View Case Study</span>
+            <span>Case Study</span>
             <ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
           </a>
 
@@ -187,7 +189,7 @@ onUnmounted(() => {
             :href="state.selectedProject.liveUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="studio-press inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full bg-[var(--cyan)] text-[var(--cosmos)] text-sm font-semibold hover:bg-[#8beaff]"
+            class="studio-press inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[var(--cyan)] text-[var(--cosmos)] text-xs sm:text-sm font-semibold hover:bg-[#8beaff]"
           >
             <span>Visit Live Website</span>
             <ArrowUpRight class="w-4 h-4" aria-hidden="true" />

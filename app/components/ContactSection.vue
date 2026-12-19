@@ -35,33 +35,33 @@ async function copyEmail() {
 <template>
   <section
     id="contact"
-    class="relative py-24 sm:py-32 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12"
+    class="relative py-14 sm:py-24 lg:py-32 border-t border-[var(--hairline)] max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12"
     aria-labelledby="contact-heading"
   >
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-      <div class="lg:col-span-6 space-y-8" data-reveal>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+      <div class="lg:col-span-6 space-y-6 lg:space-y-8" data-reveal>
         <div>
           <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[var(--cyan)] mb-4">
             06 · Direct Signal
           </p>
           <h2
             id="contact-heading"
-            class="font-display text-4xl sm:text-6xl font-bold leading-[1.02] tracking-tight text-[var(--ink)]"
+            class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.03] tracking-tight text-[var(--ink)]"
           >
             Let's build something
             <span class="block font-serif-italic font-normal text-[var(--gold)]">unmistakable.</span>
           </h2>
-          <p class="mt-6 text-base sm:text-lg text-[var(--ink-sec)] leading-relaxed max-w-lg">
+          <p class="mt-4 sm:mt-6 text-[15px] sm:text-lg text-[var(--ink-sec)] leading-relaxed max-w-lg">
             Available for freelance web/mobile builds, full-time software engineering roles, Rust backend systems, or technical hardware integrations.
           </p>
         </div>
 
-        <div class="pt-6 border-t border-[var(--hairline)] space-y-4">
+        <div class="pt-5 sm:pt-6 border-t border-[var(--hairline)] space-y-3 sm:space-y-4">
           <p class="font-mono-tech text-xs uppercase tracking-widest text-[var(--gold)]">Direct email</p>
           <div class="flex flex-wrap items-center gap-3">
             <a
               href="mailto:salam@ekalliptus.com"
-              class="inline-flex items-center min-h-[44px] font-display text-xl sm:text-2xl font-bold text-[var(--ink)] hover:text-[var(--cyan)] transition-colors"
+              class="inline-flex items-center min-h-[44px] font-display text-lg sm:text-2xl font-bold text-[var(--ink)] hover:text-[var(--cyan)] transition-colors break-all sm:break-normal"
             >
               salam@ekalliptus.com
             </a>
@@ -69,7 +69,7 @@ async function copyEmail() {
             <button
               id="copy-email-btn"
               type="button"
-              class="studio-press inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-[var(--hairline-strong)] font-mono-tech text-xs text-[var(--cyan)] hover:bg-[var(--cyan)] hover:text-[var(--cosmos)]"
+              class="studio-press inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-[var(--hairline-strong)] bg-[#060a16]/86 backdrop-blur-sm font-mono-tech text-xs text-[var(--cyan)] hover:bg-[var(--cyan)] hover:text-[var(--cosmos)]"
               aria-label="Copy email address salam@ekalliptus.com"
               @click="copyEmail"
             >
@@ -88,16 +88,16 @@ async function copyEmail() {
       <div class="lg:col-span-6 space-y-6" data-reveal>
         <div>
           <p class="font-mono-tech text-xs uppercase tracking-widest text-[var(--ink-mut)] mb-3">Quick topic presets</p>
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Quick subject templates">
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2" role="group" aria-label="Quick subject templates">
             <button
               v-for="t in topics"
               :key="t"
               type="button"
-              class="topic-chip studio-press min-h-[44px] px-4 rounded-full border font-mono-tech text-xs transition-colors"
+              class="topic-chip studio-press min-h-[44px] px-4 rounded-full border font-mono-tech text-xs transition-colors backdrop-blur-sm text-center"
               :class="
                 subject === t
                   ? 'border-[var(--cyan)] bg-[var(--cyan)] text-[var(--cosmos)] font-semibold'
-                  : 'border-[var(--hairline)] text-[var(--ink-sec)] hover:border-[var(--hairline-strong)] hover:text-[var(--ink)]'
+                  : 'border-[var(--hairline-strong)]/40 bg-[#060a16]/86 text-[var(--ink-sec)] hover:border-[var(--hairline-strong)] hover:text-[var(--ink)]'
               "
               @click="selectTopic(t)"
             >
@@ -176,7 +176,7 @@ async function copyEmail() {
 
           <button
             type="submit"
-            class="studio-press inline-flex items-center gap-3 min-h-[48px] px-8 rounded-full bg-[var(--cyan)] text-[var(--cosmos)] text-sm font-semibold hover:bg-[#8beaff]"
+            class="studio-press w-full sm:w-auto inline-flex items-center justify-center gap-3 min-h-[48px] px-8 rounded-full bg-[var(--cyan)] text-[var(--cosmos)] text-sm font-semibold hover:bg-[#8beaff]"
           >
             <span>Send Message</span>
             <ArrowUpRight class="w-4 h-4" aria-hidden="true" />

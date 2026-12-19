@@ -16,6 +16,7 @@ const containerRef = ref<HTMLElement | null>(null);
 const sphereReady = ref(false);
 const webglOk = ref(false);
 const isVisible = ref(true);
+const isMobileCoarse = ref(false);
 const dpr = ref(1.4);
 const hoveredSkill = ref<SkillItem | null>(null);
 
@@ -33,7 +34,8 @@ function checkSupport() {
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
     const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : String(gl.getParameter(gl.RENDERER) || '');
     const isSw = /SwiftShader|llvmpipe|Software Adapter|Microsoft Basic Render/i.test(renderer);
-    dpr.value = isSw ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    isMobileCoarse.value = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
+    dpr.value = isSw ? 1 : Math.min(window.devicePixelRatio || 1, isMobileCoarse.value ? 1.15 : 1.5);
   } catch {
     webglOk.value = false;
   }
@@ -61,15 +63,15 @@ onUnmounted(() => {
   <div
     ref="containerRef"
     id="skills-orbit-container"
-    class="relative w-full h-[380px] md:h-[460px]"
+    class="relative w-full h-[270px] sm:h-[340px] md:h-[460px]"
     :data-orbit-ready="sphereReady ? 'true' : 'false'"
     aria-label="Interactive 3D skills constellation"
   >
     <TresCanvas
       v-if="webglOk"
-      class="w-full h-full block cursor-grab active:cursor-grabbing"
+      class="w-full h-full block touch-pan-y md:touch-none cursor-grab active:cursor-grabbing"
       :alpha="true"
-      :antialias="true"
+      :antialias="!isMobileCoarse"
       :clear-alpha="0"
       :dpr="dpr"
       render-mode="always"
