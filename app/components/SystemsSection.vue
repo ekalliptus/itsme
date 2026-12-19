@@ -120,7 +120,7 @@ function selectSystem(index: number) {
         <div class="relative space-y-3">
           <!-- Vertical signal pulse rail -->
           <svg
-            class="pointer-events-none absolute left-6 top-6 bottom-6 w-4 h-[calc(100%-3rem)]"
+            class="systems-signal-rail pointer-events-none absolute left-3 top-5 bottom-8 w-4 h-[calc(100%-3.25rem)] z-0"
             viewBox="0 0 16 240"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -142,10 +142,10 @@ function selectSystem(index: number) {
           <div
             v-for="(tier, tIdx) in activeSystem.layers"
             :key="tier.label"
-            class="systems-tier-row relative pl-14 py-2.5 border-b border-[var(--hairline)] last:border-b-0"
+            class="systems-tier-row relative pl-10 sm:pl-12 py-2.5 border-b border-[var(--hairline)] last:border-b-0"
           >
             <span
-              class="absolute left-[19px] top-6 w-2.5 h-2.5 rounded-full border border-[var(--cyan)] bg-[var(--cosmos)]"
+              class="systems-tier-dot absolute left-5 top-[18px] -translate-x-1/2 -translate-y-1/2 z-10 w-2.5 h-2.5 rounded-full border border-[var(--cyan)] bg-[var(--cosmos)]"
               aria-hidden="true"
             />
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">

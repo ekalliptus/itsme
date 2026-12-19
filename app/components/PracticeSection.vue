@@ -39,7 +39,7 @@ function toggleLayer(step: string) {
               class="w-full h-full object-cover object-center brightness-[0.94] contrast-[1.03]"
             />
           </div>
-          <div class="pt-3 border-t border-[var(--hairline)] flex flex-wrap items-baseline justify-between gap-2">
+          <div id="practice-portrait-caption" class="pt-3 border-t border-[var(--hairline)] flex flex-col items-center text-center lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-between lg:text-left gap-1.5 lg:gap-2">
             <p class="font-display text-lg font-bold text-[var(--ink)]">Haikal Akhalul Azhar</p>
             <p class="font-mono-tech text-xs text-[var(--cyan)]">Information Systems · UBSI</p>
           </div>

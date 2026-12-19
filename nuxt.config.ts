@@ -98,7 +98,7 @@ export default defineNuxtConfig({
     },
     server: {
       warmup: {
-        clientFiles: ['./app/pages/index.vue', './app/components/HeroSection.vue'],
+        clientFiles: ['./pages/index.vue', './components/HeroSection.vue'],
       },
     },
     build: {

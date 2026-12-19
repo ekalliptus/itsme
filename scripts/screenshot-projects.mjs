@@ -10,14 +10,22 @@
 // non-zero only if every site failed.
 
 import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+import { existsSync } from 'node:fs';
 import { mkdir, access } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
+
+const require = createRequire(import.meta.url);
+const sharp = require('sharp');
+sharp.cache(false);
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 
-const { PROJECTS } = await import(join(ROOT, 'src/data/projects.js'));
+const { PROJECTS } = await import(pathToFileURL(join(ROOT, 'app/data/projects.ts')).href);
+const OUTPUT_SPEC = { type: 'webp', quality: 82 };
+const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 
 // ── CLI flags ────────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
@@ -76,18 +84,27 @@ async function capture(browser, project) {
 
   const t0 = Date.now();
   try {
-    await page.goto(project.liveUrl, {
-      waitUntil: 'load',
-      timeout: NAV_TIMEOUT,
-    });
+    try {
+      await page.goto(project.liveUrl, {
+        waitUntil: 'networkidle',
+        timeout: NAV_TIMEOUT,
+      });
+    } catch {
+      await page.goto(project.liveUrl, {
+        waitUntil: 'load',
+        timeout: NAV_TIMEOUT,
+      });
+    }
+    await page.evaluate(() => document.fonts?.ready?.catch(() => {}));
     // Let lazy images, fonts, and hero animations paint before capturing.
-    await page.waitForTimeout(SETTLE_MS);
-    await page.screenshot({
-      path: outPath,
+    await page.waitForTimeout(2200);
+    const rawBuf = await page.screenshot({
       fullPage: false,
-      type: 'webp',
-      quality: 82,
     });
+    await sharp(rawBuf)
+      .resize(1280, 800, { fit: 'cover', position: 'top' })
+      .webp({ quality: OUTPUT_SPEC.quality, effort: 6 })
+      .toFile(outPath);
     return { status: 'ok', slug, outPath, ms: Date.now() - t0 };
   } catch (err) {
     return { status: 'fail', slug, outPath, ms: Date.now() - t0, error: err.message };
@@ -103,7 +120,14 @@ async function main() {
   console.log(`\n  Capturing ${targets.length} project screenshots → public/img/projects/\n`);
   console.log(`  mode: ${FORCE ? 'force (re-capture all)' : 'incremental (skip existing)'}\n`);
 
-  const browser = await chromium.launch({ headless: true });
+  const launchOpts = {
+    headless: true,
+    args: ['--no-proxy-server'],
+  };
+  if (existsSync(CHROME_PATH)) {
+    launchOpts.executablePath = CHROME_PATH;
+  }
+  const browser = await chromium.launch(launchOpts);
 
   const results = [];
   try {
